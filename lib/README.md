@@ -7,6 +7,8 @@ lib/
 ├── assets/
 │   ├── characters/homme.glb   Marc  (MakeHuman CC0, squelette Quaternius UAL)
 │   ├── characters/femme.glb   Julie (idem)
+│   ├── characters/leo.glb     Léo, et le guichetier (idem)
+│   ├── characters/president.glb  le président, fictif (idem)
 │   ├── anims/ual-starter.glb  animations Quaternius UAL (CC0)
 │   └── LICENCES.md
 ├── render/
@@ -87,4 +89,4 @@ bash lib/assemble.sh episodes/<nom> videos/<nom>.mp4
 - **Mains :** les clips serrent les poings ; `mains: 0.65` (valeur par défaut) les ouvre en partie (0 = clip, 1 = main ouverte).
 - **Gestes :** ils s'expriment dans le repère du personnage, sont additifs (on peut en combiner plusieurs) et se dosent de 0 à 1. On anime un geste en faisant varier son poids dans le temps.
 - **Accrocher un objet à une main :** `marc.bonePosition("hand_r")` donne la position de la main à chaque image.
-- **Planches de contrôle :** `episodes/_planche-gestes` montre tous les gestes, `episodes/_planche-decors` tous les décors.
+- **Planches de contrôle :** `episodes/_planche-gestes` montre tous les gestes, `episodes/_planche-decors` tous les décors, `episodes/_planche-casting` toute la distribution (`--query who=leo` choisit le personnage de la planche des gestes).

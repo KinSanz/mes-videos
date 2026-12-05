@@ -56,8 +56,13 @@ Les modèles MakeHuman ont des proportions anatomiques réelles et partagent tou
 | --- | --- | --- | --- |
 | **Marc** | `lib/assets/characters/homme.glb` | ≈ 1,75 m | Le héros : l'homme ordinaire qui applique les conseils |
 | **Julie** | `lib/assets/characters/femme.glb` (mis à l'échelle × 1,18) | ≈ 1,64 m | Voisine, compagne ou collègue, selon l'épisode |
+| **Léo** | `lib/assets/characters/leo.glb` | ≈ 1,63 m | Cheveux roux courts, peau claire, t-shirt uni. Se déplace en **fauteuil roulant** (`props.fauteuilRoulant`, pose `assis`). Calme et neutre |
+| **Le président** | `lib/assets/characters/president.glb` (mis à l'échelle × 0,715) | ≈ 1,76 m | Personnage **fictif et générique** : homme corpulent, cheveux gris courts, toujours en tenue `costume` (costume bleu nuit, chemise blanche, cravate, écharpe bleu-blanc-rouge). Aucune ressemblance avec une personne réelle |
+| **Le guichetier** | `lib/assets/characters/leo.glb` (même corps de base que Léo) | ≈ 1,63 m | Figurant : crâne rasé, peau mate, chemisette d'uniforme `ciel`. Toujours derrière un comptoir |
 
-**D'un épisode à l'autre, seuls les vêtements changent.** Les tenues sont des couleurs unies, définies dans `TENUES` (`lib/render/characters.js`) : `gris`, `blanc`, `marine`, `vert`, `bordeaux`, `moutarde`, `noir` et `beige`. Le t-shirt et le jean sont recolorés en gardant les plis du tissu ; les logos et motifs d'origine sont effacés, et les manches longues de Marc sont transformées en manches courtes.
+**Règle :** un personnage doit être inscrit ici **et** dans `CAST` (`lib/render/characters.js`) avant d'apparaître dans un épisode. La planche [`docs/style/planche-casting.jpg`](docs/style/planche-casting.jpg) (épisode `episodes/_planche-casting`) montre toute la distribution.
+
+**D'un épisode à l'autre, seuls les vêtements changent.** Les tenues sont des couleurs unies, définies dans `TENUES` (`lib/render/characters.js`) : `gris`, `blanc`, `marine`, `vert`, `bordeaux`, `moutarde`, `noir` et `beige`, plus deux tenues de fonction : `ciel` (chemisette d'uniforme) et `costume` (veste, pantalon, chemise en V, cravate et écharpe tricolore peintes sur le vêtement, bras de la veste peints sur le corps). Le t-shirt et le jean sont recolorés en gardant les plis du tissu ; les logos et motifs d'origine sont effacés, et les manches longues de Marc sont transformées en manches courtes.
 
 Règles de jeu :
 - On reste neutre, à la limite de l'impassible. Les expressions (`sceptique`, `las`, `concentre`, `satisfait`, `surpris`) restent à peine marquées.
