@@ -1,0 +1,7 @@
+{
+  "titre": "Test de style — la tondeuse",
+  "plans": [
+    { "texte": "Voici Marc.", "avant": 0.3, "apres": 0.35 },
+    { "texte": "Marc attend que la pelouse se tonde toute seule.", "avant": 0.15, "apres": 0.4 }
+  ]
+}
