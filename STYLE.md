@@ -4,7 +4,13 @@ Série TikTok verticale. Un narrateur sérieux, pince-sans-rire, donne des « co
 
 Le code qui applique cette bible se trouve dans [`lib/`](lib/README.md). Une vidéo = un dossier `episodes/<nom>/` avec un `script.json` (la voix off) et un `scene.js` (la mise en scène).
 
-Images de référence : [`docs/style/`](docs/style/).
+Images de référence (rendu test `videos/tests/test-style.mp4`, notées 8/10) :
+
+| Plan large | Plan moyen | Gag |
+| --- | --- | --- |
+| ![](docs/style/1-plan-large.jpg) | ![](docs/style/2-plan-moyen.jpg) | ![](docs/style/3-plan-moyen-gag.jpg) |
+
+Planches de contrôle : [gestes](docs/style/planche-gestes.jpg), [décors](docs/style/planche-decors.jpg).
 
 ---
 
