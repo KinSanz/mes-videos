@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Frigo wifi</title>
+<style>
+  @font-face { font-family: "SubFont"; src: local("Inter ExtraBold"), local("Inter-ExtraBold"); font-weight: 800; }
+  html, body { margin: 0; padding: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  canvas { display: block; }
+  #sub {
+    position: absolute; left: 0; right: 0; top: 1420px; text-align: center;
+    font-family: "SubFont", "Inter", sans-serif; font-weight: 800; font-size: 150px; line-height: 1;
+    color: #fff; letter-spacing: 1px;
+    -webkit-text-stroke: 18px #000; paint-order: stroke fill;
+    text-shadow: 0 10px 0 rgba(0,0,0,.55);
+    transform-origin: 50% 50%;
+  }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="sub"></div>
+<script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+const W = 1080, H = 1920;
+const TL = await (await fetch("/build/timeline.json")).json();
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#e9dccb");
+const camera = new THREE.PerspectiveCamera(44, W / H, 0.1, 50);
+
+// ---------- Matériaux ----------
+const mat = (color, rough = 0.85, extra = {}) =>
+  new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0, ...extra });
+const M = {
+  skin: mat("#e8c39e", 0.7),
+  shirt: mat("#8d9196", 0.95),
+  jeans: mat("#3c4f6e", 0.9),
+  shoe: mat("#2b2b2b", 0.6),
+  black: mat("#141414", 0.4),
+  white: mat("#ffffff", 0.3),
+  phone: mat("#1d1f24", 0.35),
+  screen: mat("#4fa3ff", 0.2, { emissive: "#3b8cff", emissiveIntensity: 0.9 }),
+  fridge: mat("#f4f6f7", 0.35),
+  fridgeGap: mat("#c9ced2", 0.5),
+  steel: mat("#b9c0c6", 0.25, { metalness: 0.6 }),
+  wall: mat("#f2e6d3", 0.95),
+  wall2: mat("#e6d6bf", 0.95),
+  floor: mat("#c9a98a", 0.8),
+  counter: mat("#8fb9a8", 0.7),
+  top: mat("#f5f1ea", 0.4),
+  tile: mat("#ffffff", 0.5),
+  wood: mat("#b98a5e", 0.8),
+  mouth: mat("#3a1414", 0.6),
+  pot: mat("#d77a4a", 0.8),
+  leaf: mat("#5c9a5a", 0.8),
+  window: mat("#cfe8ff", 0.2, { emissive: "#dff0ff", emissiveIntensity: 0.9 }),
+};
+
+function mesh(geo, material, { cast = true, receive = true } = {}) {
+  const m = new THREE.Mesh(geo, material);
+  m.castShadow = cast; m.receiveShadow = receive;
+  return m;
+}
+const capsule = (r, len, material) => mesh(new THREE.CapsuleGeometry(r, len, 8, 20), material);
+const sphere = (r, material) => mesh(new THREE.SphereGeometry(r, 32, 24), material);
+const box = (w, h, d, material, r = 0) =>
+  mesh(r ? new RoundedBoxGeometry(w, h, d, 4, r) : new THREE.BoxGeometry(w, h, d), material);
+
+// ---------- Lumières (douces) ----------
+scene.add(new THREE.HemisphereLight("#fff6ea", "#b59878", 1.25));
+const key = new THREE.DirectionalLight("#fff1dd", 1.9);
+key.position.set(-2.5, 4.5, 4);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = -4; key.shadow.camera.right = 4;
+key.shadow.camera.top = 4; key.shadow.camera.bottom = -1;
+key.shadow.radius = 6; key.shadow.bias = -0.0005; key.shadow.normalBias = 0.02;
+scene.add(key);
+const fill = new THREE.DirectionalLight("#dfe9ff", 0.45);
+fill.position.set(3, 2, 3);
+scene.add(fill);
+const fridgeGlow = new THREE.PointLight("#bfe0ff", 0, 2.5);
+fridgeGlow.position.set(0.45, 1.3, 0.3);
+scene.add(fridgeGlow);
+
+// ---------- Décor : cuisine ----------
+const floor = mesh(new THREE.PlaneGeometry(12, 12), M.floor, { cast: false });
+floor.rotation.x = -Math.PI / 2;
+scene.add(floor);
+// lattes de parquet suggérées
+for (let i = -6; i <= 6; i++) {
+  const l = mesh(new THREE.PlaneGeometry(0.012, 12), mat("#b8977a"), { cast: false });
+  l.rotation.x = -Math.PI / 2; l.position.set(i * 0.35, 0.001, 0);
+  scene.add(l);
+}
+const back = mesh(new THREE.PlaneGeometry(12, 6), M.wall, { cast: false });
+back.position.set(0, 3, -1.3);
+scene.add(back);
+const side = mesh(new THREE.PlaneGeometry(6, 6), M.wall2, { cast: false });
+side.rotation.y = Math.PI / 2; side.position.set(-2.6, 3, 1.5);
+scene.add(side);
+
+// plan de travail bas (gauche, derrière l'homme)
+const counter = new THREE.Group();
+const cBody = box(2.6, 0.88, 0.62, M.counter, 0.02); cBody.position.y = 0.44; counter.add(cBody);
+const cTop = box(2.7, 0.05, 0.66, M.top, 0.01); cTop.position.y = 0.905; counter.add(cTop);
+for (let i = 0; i < 4; i++) {   // poignées
+  const h = box(0.16, 0.02, 0.03, M.steel);
+  h.position.set(-0.98 + i * 0.65, 0.74, 0.32);
+  counter.add(h);
+}
+counter.position.set(-1.45, 0, -0.95);
+scene.add(counter);
+// crédence carrelée
+for (let x = 0; x < 9; x++) for (let y = 0; y < 3; y++) {
+  const t = box(0.27, 0.17, 0.01, M.tile, 0.01);
+  t.position.set(-2.65 + x * 0.29, 1.03 + y * 0.19, -1.29);
+  t.castShadow = false;
+  scene.add(t);
+}
+// placards hauts
+const upper = new THREE.Group();
+for (let i = 0; i < 3; i++) {
+  const c = box(0.78, 0.7, 0.35, M.counter, 0.02);
+  c.position.set(-0.82 + i * 0.82, 0, 0);
+  const k = box(0.02, 0.12, 0.03, M.steel);
+  k.position.set(-0.82 + i * 0.82 + 0.3, -0.25, 0.18);
+  upper.add(c, k);
+}
+upper.position.set(-1.6, 2.05, -1.12);
+scene.add(upper);
+// fenêtre
+const win = new THREE.Group();
+win.add(box(0.95, 0.85, 0.05, M.wood, 0.01));
+const glass = box(0.83, 0.73, 0.02, M.window); glass.position.z = 0.03; glass.castShadow = false;
+win.add(glass);
+const mullion = box(0.03, 0.73, 0.03, M.wood); mullion.position.z = 0.045; win.add(mullion);
+win.position.set(1.85, 1.95, -1.27);
+scene.add(win);
+// horloge murale
+const clock = new THREE.Group();
+const rim = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.04, 40), mat("#e05d4f", 0.5)); rim.rotation.x = Math.PI / 2; clock.add(rim);
+const face = mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.045, 40), M.white); face.rotation.x = Math.PI / 2; clock.add(face);
+const hh = box(0.02, 0.1, 0.01, M.black); hh.position.set(0.02, 0.04, 0.03); hh.rotation.z = -0.5; clock.add(hh);
+const mh = box(0.015, 0.14, 0.01, M.black); mh.position.set(-0.03, 0.06, 0.035); mh.rotation.z = 0.5; clock.add(mh);
+clock.position.set(0.25, 2.75, -1.26);
+scene.add(clock);
+// petits objets sur le plan de travail
+const kettle = capsule(0.1, 0.08, mat("#e05d4f", 0.4)); kettle.position.set(-1.9, 1.06, -0.95); scene.add(kettle);
+const pot = mesh(new THREE.CylinderGeometry(0.09, 0.07, 0.16, 24), M.pot); pot.position.set(-0.6, 1.01, -1.0); scene.add(pot);
+for (let i = 0; i < 5; i++) {
+  const lf = sphere(0.07, M.leaf); lf.scale.set(0.7, 1.4, 0.7);
+  lf.position.set(-0.6 + Math.cos(i * 1.3) * 0.05, 1.17 + (i % 2) * 0.04, -1.0 + Math.sin(i * 1.3) * 0.05);
+  lf.rotation.z = (i - 2) * 0.35;
+  scene.add(lf);
+}
+const mug = mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.1, 20), mat("#f2c14e", 0.5)); mug.position.set(-1.25, 0.98, -0.85); scene.add(mug);
+
+// ---------- Le frigo avec deux gros yeux ----------
+const fridge = new THREE.Group();          // pivot au sol, pour squash & stretch
+const fBody = box(0.82, 1.9, 0.72, M.fridge, 0.06);
+fBody.position.y = 0.95;
+fridge.add(fBody);
+const gap = box(0.8, 0.015, 0.01, M.fridgeGap); gap.position.set(0, 1.22, 0.362); gap.castShadow = false; fridge.add(gap);
+const h1 = box(0.035, 0.42, 0.05, M.steel, 0.015); h1.position.set(-0.33, 1.5, 0.39); fridge.add(h1);
+const h2 = box(0.035, 0.36, 0.05, M.steel, 0.015); h2.position.set(-0.33, 0.95, 0.39); fridge.add(h2);
+const feet = box(0.78, 0.04, 0.6, M.black); feet.position.y = 0.02; fridge.add(feet);
+// petit aimant pour la touche « vraie cuisine »
+const magnet = sphere(0.03, mat("#e94c64", 0.4)); magnet.scale.z = 0.4; magnet.position.set(0.25, 0.75, 0.365); fridge.add(magnet);
+const note = box(0.16, 0.2, 0.004, mat("#fff7a8", 0.9)); note.position.set(0.25, 0.66, 0.362); note.rotation.z = 0.08; fridge.add(note);
+
+function makeEye(x) {
+  const g = new THREE.Group();
+  const white = sphere(0.15, M.white); white.scale.z = 0.55;
+  g.add(white);
+  const pupilPivot = new THREE.Group();
+  const pupil = sphere(0.075, M.black); pupil.scale.z = 0.4; pupil.position.z = 0.07;
+  const glint = sphere(0.022, mat("#ffffff", 0.1, { emissive: "#ffffff", emissiveIntensity: 0.6 }));
+  glint.position.set(0.028, 0.03, 0.1); glint.castShadow = false;
+  pupilPivot.add(pupil, glint);
+  g.add(pupilPivot);
+  // paupière (demi-sphère couleur frigo) pour les clignements
+  const lid = mesh(new THREE.SphereGeometry(0.158, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), M.fridge);
+  lid.scale.z = 0.6; lid.rotation.x = -Math.PI / 2;  // ouverte = rabattue vers l'arrière
+  g.add(lid);
+  // sourcil
+  const brow = capsule(0.022, 0.16, M.black); brow.rotation.z = Math.PI / 2; brow.position.set(0, 0.2, 0.05);
+  g.add(brow);
+  g.position.set(x, 1.62, 0.37);
+  return { g, pupilPivot, lid, brow };
+}
+const eyeL = makeEye(-0.17), eyeR = makeEye(0.17);
+fridge.add(eyeL.g, eyeR.g);
+const fMouth = capsule(0.04, 0.22, M.mouth);
+fMouth.rotation.z = Math.PI / 2; fMouth.scale.set(1, 1, 0.3);
+fMouth.position.set(0, 1.36, 0.365);
+fridge.add(fMouth);
+fridge.position.set(0.68, 0, -0.35);
+fridge.rotation.y = -0.38;
+scene.add(fridge);
+
+// ---------- Le mannequin (homme, t-shirt gris) ----------
+const man = new THREE.Group();
+const hips = new THREE.Group(); hips.position.y = 0.92; man.add(hips);
+function leg(x) {
+  const g = new THREE.Group(); g.position.set(x, 0, 0);
+  const l = capsule(0.085, 0.72, M.jeans); l.position.y = -0.43; g.add(l);
+  const s = box(0.14, 0.08, 0.26, M.shoe, 0.03); s.position.set(0, -0.88, 0.05); g.add(s);
+  return g;
+}
+const legL = leg(-0.11), legR = leg(0.11);
+hips.add(legL, legR);
+const spine = new THREE.Group(); hips.add(spine);
+const torso = capsule(0.2, 0.38, M.shirt); torso.position.y = 0.33; torso.scale.set(1, 1, 0.72);
+spine.add(torso);
+const neck = capsule(0.05, 0.06, M.skin); neck.position.y = 0.66; spine.add(neck);
+const headPivot = new THREE.Group(); headPivot.position.y = 0.72; spine.add(headPivot);
+const head = sphere(0.15, M.skin); head.scale.set(0.95, 1.08, 1); head.position.y = 0.13; headPivot.add(head);
+const hair = mesh(new THREE.SphereGeometry(0.155, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.42), mat("#4a3426", 0.9));
+hair.position.y = 0.15; hair.scale.set(0.97, 1.08, 1.03); headPivot.add(hair);
+const manEyes = [];
+for (const x of [-0.05, 0.05]) {
+  const e = sphere(0.02, M.black); e.position.set(x, 0.15, 0.142); headPivot.add(e); manEyes.push(e);
+}
+const nose = sphere(0.025, M.skin); nose.position.set(0, 0.11, 0.155); headPivot.add(nose);
+const manMouth = sphere(0.022, M.mouth); manMouth.scale.set(1.4, 0.35, 0.4); manMouth.position.set(0, 0.06, 0.14);
+headPivot.add(manMouth);
+
+function arm(side) {      // side = -1 gauche, +1 droite
+  const shoulder = new THREE.Group(); shoulder.position.set(side * 0.25, 0.56, 0);
+  const sleeve = capsule(0.075, 0.14, M.shirt); sleeve.position.y = -0.1; shoulder.add(sleeve);
+  const upper = capsule(0.055, 0.2, M.skin); upper.position.y = -0.17; shoulder.add(upper);
+  const elbow = new THREE.Group(); elbow.position.y = -0.3; shoulder.add(elbow);
+  const fore = capsule(0.05, 0.2, M.skin); fore.position.y = -0.14; elbow.add(fore);
+  const hand = sphere(0.06, M.skin); hand.position.y = -0.3; elbow.add(hand);
+  spine.add(shoulder);
+  return { shoulder, elbow, hand };
+}
+const armL = arm(-1), armR = arm(1);
+// téléphone dans la main droite
+const phone = new THREE.Group();
+phone.add(box(0.08, 0.15, 0.012, M.phone, 0.006));
+const scr = box(0.07, 0.135, 0.002, M.screen); scr.position.z = 0.0065; scr.castShadow = false; phone.add(scr);
+phone.position.set(0, -0.33, 0.03);
+phone.rotation.set(-Math.PI / 2 + 0.25, 0, 0);
+armR.elbow.add(phone);
+
+man.position.set(-0.68, 0, 0.2);
+man.rotation.y = 1.2;
+scene.add(man);
+
+// ---------- Animation ----------
+const ease = (x) => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const ramp = (t, a, b) => ease((t - a) / (b - a));
+const env = (who, t) => {
+  const e = TL.envelopes[who]; const f = t * TL.fps; const i = Math.floor(f);
+  const a = e[Math.min(i, e.length - 1)] || 0, b = e[Math.min(i + 1, e.length - 1)] || 0;
+  return a + (b - a) * (f - i);
+};
+const blink = (t, at) => { const d = Math.abs(t - at); return d < 0.09 ? 1 - d / 0.09 : 0; };
+const subEl = document.getElementById("sub");
+const phoneWorld = new THREE.Vector3();
+
+function setTime(t) {
+  // -- homme : tend le téléphone
+  const reach = ramp(t, 0.0, 0.7);
+  const recoil = ramp(t, 5.0, 5.5) * (1 - ramp(t, 7.2, 7.9) * 0.4);
+  const breathe = Math.sin(t * 2.4) * 0.01;
+  spine.scale.y = 1 + breathe;
+  spine.rotation.x = 0.06 * reach - 0.12 * recoil;
+  armR.shoulder.rotation.x = -1.35 * reach + 0.25 * recoil;
+  armR.shoulder.rotation.z = 0.12 * reach;
+  armR.elbow.rotation.x = -0.25 * reach - 0.2 * recoil;
+  armL.shoulder.rotation.z = -0.12 - 0.6 * recoil;   // bras gauche qui s'écarte, surpris
+  armL.shoulder.rotation.x = 0.08 + Math.sin(t * 1.7) * 0.02 + 0.15 * recoil;
+  armL.elbow.rotation.x = -0.15 + 0.1 * recoil;
+  const talkM = env("homme", t);
+  headPivot.rotation.x = -0.05 + Math.sin(t * 9) * 0.04 * talkM - 0.18 * recoil;
+  headPivot.rotation.y = -0.15 + 0.1 * Math.sin(t * 1.3);
+  headPivot.rotation.z = 0.12 * recoil * Math.sin(Math.min(1, (t - 5) / 0.6) * Math.PI / 2);
+  manMouth.scale.set(1.4 - 0.4 * talkM, 0.35 + 1.0 * talkM + 0.5 * recoil, 0.4);
+  const eyeGrow = 1 + 0.5 * recoil;
+  manEyes.forEach((e) => e.scale.setScalar(eyeGrow));
+  for (const e of manEyes) e.scale.y = eyeGrow * (1 - blink(t, 2.5) * 0.9);
+
+  // -- frigo
+  const talkF = env("frigo", t);
+  fridge.scale.set(1 - 0.02 * talkF, 1 + 0.035 * talkF, 1);
+  fridge.rotation.z = Math.sin(t * 7) * 0.008 * talkF;
+  fMouth.scale.set(0.6 + 2.6 * talkF, 1 - 0.2 * talkF, 0.3);
+  fridgeGlow.intensity = 0.5 * talkF;
+  // les pupilles suivent le téléphone, puis fixent la caméra en parlant
+  phone.getWorldPosition(phoneWorld);
+  const lookCam = ramp(t, 2.6, 3.0) * (1 - ramp(t, 5.0, 5.4));
+  for (const eye of [eyeL, eyeR]) {
+    const local = eye.g.worldToLocal(phoneWorld.clone());
+    const dir = local.normalize();
+    const px = THREE.MathUtils.lerp(dir.x * 0.07, 0.0, lookCam);
+    const py = THREE.MathUtils.lerp(dir.y * 0.07, 0.01, lookCam);
+    eye.pupilPivot.position.set(px, py, 0);
+    const b = Math.max(blink(t, 1.2), blink(t, 2.75), blink(t, 6.4));
+    const squint = 0.35 * ramp(t, 4.3, 4.6) * (1 - ramp(t, 5.4, 5.8));   // regard en coin sur « wifi »
+    eye.lid.rotation.x = -Math.PI / 2 + (Math.PI / 2) * Math.max(b, squint);
+    eye.brow.rotation.z = Math.PI / 2 + (eye === eyeL ? -1 : 1) * 0.25 * ramp(t, 2.9, 3.2);
+    eye.brow.position.y = 0.2 - 0.02 * ramp(t, 2.9, 3.2);
+  }
+
+  // -- caméra légèrement mobile
+  const pushF = ramp(t, 2.8, 4.9) * (1 - ramp(t, 5.2, 6.4));
+  const cx = 0.0 + 0.08 * Math.sin(t * 0.35) + 0.06 * pushF;
+  const cz = 5.0 - 0.15 * (t / 8) - 0.35 * pushF;
+  camera.position.set(cx + Math.sin(t * 1.1) * 0.015, 1.45 + Math.sin(t * 0.8) * 0.03, cz);
+  camera.lookAt(0.02 + 0.15 * pushF, 1.02 + 0.1 * pushF, -0.2);
+
+  // -- sous-titres mot par mot
+  const cue = TL.cues.find((c) => t >= c.start && t < c.end + (isLastWord(c) ? 0.45 : 0));
+  if (cue) {
+    const k = Math.min(1, (t - cue.start) / 0.09);
+    subEl.textContent = cue.word;
+    subEl.style.transform = `scale(${0.82 + 0.18 * ease(k)})`;
+  } else subEl.textContent = "";
+
+  renderer.render(scene, camera);
+}
+function isLastWord(c) {
+  const same = TL.cues.filter((x) => x.who === c.who);
+  return same[same.length - 1] === c;
+}
+
+window.setTime = setTime;
+setTime(0);
+window.READY = true;
+</script>
+</body>
+</html>
