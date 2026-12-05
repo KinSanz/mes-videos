@@ -32,6 +32,7 @@ const stage = createStage(stageOpts);
 const subs = createSubtitles(timeline.words);
 const ctx = { THREE, stage, timeline, characters, props, sets, camera };
 const update = await mod.default(ctx);
+for (const c of characters.CHARGES) console.warn(`SIGNATURE ${c.name} tenue=${c.tenue} ${c.signature}`);
 await document.fonts.ready;
 
 /** Rend l'image au temps t (secondes). */

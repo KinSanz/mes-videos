@@ -111,7 +111,8 @@ Exemples de ton :
 - **Vidéo :** 1080 × 1920, 30 i/s, 15 à 25 s, MP4 H.264 (CRF 18, yuv420p) avec audio AAC 192 kb/s 48 kHz, volume normalisé à −16 LUFS.
 - **Rendu :** image par image avec Playwright (Chromium headless, WebGL), sans horloge temps réel, donc déterministe. Chaque image est calculée à partir de son temps `t`.
 - **Assemblage :** ffmpeg (`lib/assemble.sh`).
-- **Temps de calcul :** environ 1,6 s par image dans le conteneur (rendu logiciel SwiftShader), soit environ 20 min pour 25 s de vidéo.
+- **Temps de calcul :** de 1,6 à 3 s par image dans le conteneur (rendu logiciel SwiftShader) selon le décor, soit 20 à 40 min pour 25 s de vidéo.
+- **Contrôle d'identité :** au chargement, chaque personnage reçoit une empreinte (modèle, échelle, peau, cheveux, tenue, géométrie) affichée par `render.mjs` (`SIGNATURE marc tenue=gris …`). Un même personnage dans la même tenue doit avoir la même empreinte dans toutes les scènes.
 
 Pipeline :
 

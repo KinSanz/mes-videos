@@ -17,6 +17,11 @@ node lib/render/render.mjs episodes/test-style       # Playwright doit être ins
 bash lib/assemble.sh episodes/test-style videos/tests/test-style.mp4
 ```
 
+## Vidéos test
+
+- `videos/tests/test-style.mp4` : rendu test du style (5 s).
+- `videos/test-roux.mp4` : test « roux » en 2 scènes (≈ 19 s), scènes séparées dans `videos/test-roux/`, épisodes `episodes/test-roux-1` et `episodes/test-roux-2`, contrôles dans `docs/test-roux/`.
+
 ## Autres essais
 
 - `src/frigo-wifi/` → `videos/frigo-wifi.mp4` : premier test (mannequins en capsules, voix MBROLA).
