@@ -1,0 +1,9 @@
+{
+  "name": "conseil-de-vie",
+  "private": true,
+  "type": "module",
+  "description": "Série TikTok « Conseil de vie » : bibliothèque de rendu 3D (three.js + Playwright + ffmpeg)",
+  "dependencies": {
+    "three": "0.187.0"
+  }
+}

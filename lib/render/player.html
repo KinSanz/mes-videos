@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Conseil de vie — lecteur</title>
+<style>
+  html, body { margin:0; padding:0; width:1080px; height:1920px; overflow:hidden; background:#000; position:relative; }
+  canvas { display:block; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<script type="module">
+// Charge un épisode : /lib/render/player.html?ep=episodes/<nom>
+//  - <ep>/scene.js        export default async function (ctx) → (t, shot, u) => void
+//  - <ep>/build/timeline.json  produit par lib/voice/narration.py
+import * as THREE from "three";
+import { createStage } from "/lib/render/stage.js";
+import { createSubtitles } from "/lib/render/subtitles.js";
+import * as characters from "/lib/render/characters.js";
+import * as props from "/lib/render/props.js";
+import * as sets from "/lib/render/sets.js";
+import * as camera from "/lib/render/camera.js";
+
+const ep = new URLSearchParams(location.search).get("ep");
+const timeline = await (await fetch(`/${ep}/build/timeline.json`)).json();
+const mod = await import(`/${ep}/scene.js`);
+const stageOpts = mod.stage || {};
+const stage = createStage(stageOpts);
+const subs = createSubtitles(timeline.words);
+const ctx = { THREE, stage, timeline, characters, props, sets, camera };
+const update = await mod.default(ctx);
+for (const c of characters.CHARGES) console.warn(`SIGNATURE ${c.name} tenue=${c.tenue} ${c.signature}`);
+await document.fonts.ready;
+
+/** Rend l'image au temps t (secondes). */
+window.setTime = (t, frameIndex = 0) => {
+  const shots = timeline.shots;
+  let i = shots.findIndex((s) => t >= s.start && t < s.end);
+  if (i < 0) i = t < shots[0].start ? 0 : shots.length - 1;
+  const s = shots[i];
+  const u = Math.min(1, Math.max(0, (t - s.start) / (s.end - s.start)));
+  update(t, i, u, t - s.start);
+  subs.update(t);
+  stage.render(frameIndex);
+};
+window.TIMELINE = timeline;
+window.READY = true;
+</script>
+</body>
+</html>
