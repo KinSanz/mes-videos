@@ -10,7 +10,7 @@ Images de référence (rendu test `videos/tests/test-style.mp4`, notées 8/10) :
 | --- | --- | --- |
 | ![](docs/style/1-plan-large.jpg) | ![](docs/style/2-plan-moyen.jpg) | ![](docs/style/3-plan-moyen-gag.jpg) |
 
-Planches de contrôle : [gestes](docs/style/planche-gestes.jpg), [décors](docs/style/planche-decors.jpg).
+Planches de contrôle : [gestes](docs/style/planche-gestes.jpg), [décors](docs/style/planche-decors.jpg), [distribution](docs/style/planche-casting.jpg), [fauteuil roulant](docs/style/planche-fauteuil.jpg).
 
 ---
 
@@ -31,7 +31,7 @@ Planches de contrôle : [gestes](docs/style/planche-gestes.jpg), [décors](docs/
 | Petite profondeur de champ (arrière-plan flou en plan moyen et rapproché) | Tout net partout |
 | Pas de contour | Contours noirs, cel-shading, style Pixar |
 
-Accessoires : crédibles mais simples (tondeuse, machine à laver, colis, table, lit…), à l'échelle réelle. Une texture légère seulement quand elle aide à lire la matière : feuillage, pelouse, carton, bois, carrelage.
+Accessoires : crédibles mais simples (tondeuse, machine à laver, colis, table, lit, fauteuil roulant, boîte à pizza, tapis roulant, drapeaux…), à l'échelle réelle. Les textes visibles (étiquette de colis, panneau) sont du **texte simple**, jamais un logo de marque. Une texture légère seulement quand elle aide à lire la matière : feuillage, pelouse, carton, bois, carrelage.
 
 Étalonnage (appliqué automatiquement par `lib/render/stage.js`) : tone mapping AgX, saturation 0,84, contraste 1,04, très légère chaleur, vignette douce, grain fin.
 
@@ -41,7 +41,7 @@ Ce sont de **vrais modèles humains 3D riggés en glTF**, et non des mannequins 
 
 - **Corps :** MakeHuman (base hm08, vêtements et cheveux « system assets »), tous en **CC0**, exportés en GLB par le projet libre *dramatis*.
 - **Squelette :** 65 os de la *Universal Animation Library* de Quaternius (**CC0**), avec 59 expressions faciales (blend shapes).
-- **Animations :** Quaternius UAL (CC0), à savoir `Idle_Loop`, `Walk_Loop`, `Jog_Fwd_Loop`, `Sprint_Loop`, `Crouch_Fwd_Loop` et `Dance_Loop`. On y ajoute des **gestes additifs** codés dans `lib/render/characters.js` : se pencher, tendre un bras, lever le bras, hausser les épaules, mains aux hanches, regarder en bas ou en haut, tourner la tête, dos rond, pousser.
+- **Animations :** Quaternius UAL (CC0), à savoir `Idle_Loop`, `Walk_Loop`, `Jog_Fwd_Loop`, `Sprint_Loop`, `Crouch_Fwd_Loop` et `Dance_Loop`. On y ajoute des **gestes additifs** codés dans `lib/render/characters.js` : se pencher, tendre un bras, lever le bras, hausser les épaules, mains aux hanches, regarder en bas ou en haut, tourner la tête, dos rond, pousser, être assis, reculer le buste. Les mains se posent précisément sur un objet par IK à deux os (main courante du fauteuil, boîte, couvercle).
 
 **Pourquoi ce choix :** ce sont les seuls humains riggés réalistes, libres de droits et animables qui étaient téléchargeables depuis l'environnement de rendu. Les autres pistes avaient chacune un défaut :
 - Quaternius, Kenney, Poly Pizza, Mixamo et Sketchfab sont bloqués par le réseau ;

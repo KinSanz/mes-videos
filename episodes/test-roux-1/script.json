@@ -1,0 +1,6 @@
+{
+  "titre": "Test roux — scène 1 : le fauteuil",
+  "plans": [
+    { "texte": "Si tu croises un roux en fauteuil roulant, ne mets pas de coup de pied dans le fauteuil.", "avant": 3.8, "apres": 0.25 }
+  ]
+}

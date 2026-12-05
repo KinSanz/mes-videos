@@ -13,11 +13,14 @@ lib/
 │   └── LICENCES.md
 ├── render/
 │   ├── stage.js        renderer, lumière naturelle douce (LIGHTS), profondeur de champ, étalonnage
-│   ├── characters.js   CAST, TENUES, GESTES, EXPRESSIONS, loadCharacter(), blinkAt()
-│   ├── sets.js         décors : jardin, rue, cuisine, buanderie, chambre (buildSet)
+│   ├── characters.js   CAST, TENUES, GESTES, EXPRESSIONS, loadCharacter(), asseoir(),
+│   │                   verifierAssise(), blinkAt()
+│   ├── sets.js         décors : jardin, rue, cuisine, buanderie, chambre, bureauDePoste,
+│   │                   bureauPresidentiel (buildSet)
 │   ├── props.js        accessoires : tondeuse, machineALaver, colis, panierLinge, table, chaise,
 │   │                   lit, tableDeNuit, poubelle, boiteAuxLettres, plante, arbre, haie, cloture,
-│   │                   touffesHerbe, refrigerateur
+│   │                   touffesHerbe, refrigerateur, fauteuilRoulant, pizza, boitePizza, vapeur,
+│   │                   tapisRoulant, tampon, drapeau, bureau, fauteuilBureau, etiquetteTexture
 │   ├── textures.js     textures procédurales déterministes (herbe, feuillage, bardage, bois...)
 │   ├── camera.js       valeurs de plan (large/moyen/rapproche/gros) et travellings lents
 │   ├── subtitles.js    sous-titres un mot à la fois
@@ -88,5 +91,7 @@ bash lib/assemble.sh episodes/<nom> videos/<nom>.mp4
 - **Posture « debout » :** avec `Idle_Loop`, les jambes sont remises dans la pose de repos du modèle et le buste est redressé, car la posture de garde du clip ne convient pas. Passez `jambes: "clip"` pour garder la posture d'origine.
 - **Mains :** les clips serrent les poings ; `mains: 0.65` (valeur par défaut) les ouvre en partie (0 = clip, 1 = main ouverte).
 - **Gestes :** ils s'expriment dans le repère du personnage, sont additifs (on peut en combiner plusieurs) et se dosent de 0 à 1. On anime un geste en faisant varier son poids dans le temps.
+- **Poser une main sur un point précis (IK) :** `pose({ ik: { r: { cible: [x, y, z], coude: [-0.7, -1, -0.5], poids: 1, poignet: [rx, ry, rz] } } })`. `cible` est le poignet visé (repère monde, ou repère du personnage avec `local: true`), `coude` la direction du coude dans le repère du personnage, `poids` un fondu 0..1 depuis la pose. Exemples : mains sur la main courante du fauteuil (`fauteuil.userData.prise("l", angle)`), boîte tendue au guichet, couvercle soulevé.
+- **Assis :** `characters.asseoir(perso, siege)` place le personnage sur un siège qui expose `userData.assise` (le fauteuil roulant), puis `pose({ gestes: { assis: 1 } })`. `characters.verifierAssise(perso, siege)` compte les sommets qui traversent l'assise ou les roues (doit renvoyer 0) ; la planche `episodes/_planche-fauteuil` l'affiche dans la console.
 - **Accrocher un objet à une main :** `marc.bonePosition("hand_r")` donne la position de la main à chaque image.
-- **Planches de contrôle :** `episodes/_planche-gestes` montre tous les gestes, `episodes/_planche-decors` tous les décors, `episodes/_planche-casting` toute la distribution (`--query who=leo` choisit le personnage de la planche des gestes).
+- **Planches de contrôle :** `episodes/_planche-gestes` montre tous les gestes, `episodes/_planche-decors` tous les décors, `episodes/_planche-casting` toute la distribution, `episodes/_planche-fauteuil` Léo dans son fauteuil (`--query who=leo` choisit le personnage de la planche des gestes).
