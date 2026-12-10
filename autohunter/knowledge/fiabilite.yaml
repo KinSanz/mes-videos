@@ -1,0 +1,353 @@
+# Base de connaissances AutoHunter : motorisations et transmissions à problèmes connus.
+#
+# Règles :
+#  - chaque problème cite au moins une source consultée (URL + type) ;
+#  - "statut_validation" passe à "valide" quand vous validez la fiche (/kb) ;
+#  - les périodes sont des années de PRODUCTION. AutoHunter n'a souvent que l'année de mise en
+#    circulation : il l'utilise comme approximation et le signale ;
+#  - impact : veto | vigilance_forte | vigilance | info ;
+#  - aucune donnée non sourcée : si une information manque, elle n'est pas inventée.
+version: 1
+consulte_le: "2026-12-10"
+
+fiches:
+  - id: psa_puretech_12_turbo
+    type: moteur
+    nom: "1.2 PureTech turbo (famille EB2, ex. EB2DT 110 ch, EB2DTS 130 ch)"
+    groupe: PSA / Stellantis
+    marques: [peugeot, citroen, ds, opel]
+    carburant: essence
+    distribution: courroie baignant dans l'huile (jusqu'à la génération 3, qui passe à une chaîne)
+    motifs:
+      - '1[.,]2\s*(?:l\s*)?(?:e-?thp\s*)?pure\s*-?tech\s*(?:s&s\s*)?(?:100|110|130|155)'
+      - 'pure\s*-?tech\s*(?:s&s\s*)?(?:100|110|130|155)'
+      - '1[.,]2\s*e-?thp'
+    statut_validation: sources_presse_et_constructeur_non_valide
+    problemes:
+      - id: courroie_humide_huile
+        titre: "Dégradation prématurée de la courroie de distribution humide et surconsommation d'huile"
+        impact: veto
+        gravite: 5
+        production: {de: 2013, a: 2025}
+        description: >
+          Stellantis a étendu sa garantie sur les moteurs 1.0 et 1.2 PureTech (code EB) en raison
+          d'une consommation d'huile excessive et d'une dégradation prématurée de la courroie de
+          distribution. Couverture annoncée : 10 ans, avec un plafond de 175 000 km selon plusieurs
+          sources (Test-Achats, Caradisiac, Assemblée nationale) ou 180 000 km selon le communiqué
+          Stellantis. La génération 3 (EB2 Gen 3) remplace la courroie par une chaîne.
+        a_verifier:
+          - "Factures de remplacement de la courroie et respect de l'intervalle révisé"
+          - "Mesure d'épaisseur de la courroie (condition de prise en charge citée par Aramisauto)"
+          - "Éligibilité à l'extension de garantie Stellantis (âge et kilométrage)"
+        questions_vendeur:
+          - "La courroie de distribution a-t-elle été remplacée ? À quel kilométrage, facture disponible ?"
+          - "Le véhicule consomme-t-il de l'huile entre deux vidanges ?"
+        sources:
+          - {titre: "Stellantis — politique d'indemnisation PureTech 1.0 et 1.2", url: "https://www.media.stellantis.com/be-fr/citroen/press/stellantis-etend-sa-politique-d-indemnisation-des-reclamations-des-consommateurs-europeens-sur-les-generations-precedentes-de-moteurs-puretech-1-0-et-1-2", type: constructeur}
+          - {titre: "Stellantis — plateforme de réclamation PureTech", url: "https://www.stellantis.com/fr/contacts/puretech-plateforme-de-reclamation", type: constructeur}
+          - {titre: "Test-Achats — extension de garantie PureTech", url: "https://www.test-achats.be/mobilite/autos/presse/extension-de-garantie-sur-les-moteurs-puretech", type: association}
+          - {titre: "Caradisiac — extension de garantie PureTech", url: "https://www.caradisiac.com/le-moteur-puretech-profite-d-une-extension-de-garantie-208069.htm", type: presse}
+          - {titre: "Assemblée nationale — question écrite PureTech", url: "https://www.assemblee-nationale.fr/dyn/17/questions/QANR5L17QE1396.pdf", type: officiel}
+          - {titre: "L'argus — nouvelle génération et arbre à cames", url: "https://www.largus.fr/actualite-automobile/stellantis-1-2-puretech-la-nouvelle-generation-rencontre-des-soucis-d-arbre-a-cames-30039794.html", type: presse}
+
+  - id: renault_12_tce_h5ft
+    type: moteur
+    nom: "1.2 TCe / DIG-T (type H5Ft) — Renault, Dacia, Nissan"
+    groupe: Renault-Nissan
+    marques: [renault, dacia, nissan]
+    carburant: essence
+    motifs:
+      - '1[.,]2\s*tce\s*(?:energy\s*)?(?:115|118|120|125|130)'
+      - '\btce\s*(?:energy\s*)?(?:115|118|120|125)\b'
+      - '1[.,]2\s*dig-?t\s*115'
+      - 'dig-?t\s*115'
+    annees_vehicule: {de: 2012, a: 2019}
+    statut_validation: sources_presse_et_officielles_non_valide
+    problemes:
+      - id: surconsommation_huile_casse
+        titre: "Défaut de conception : surconsommation d'huile pouvant aller jusqu'à la casse moteur"
+        impact: veto
+        gravite: 5
+        production: {de: 2012, a: 2016}
+        description: >
+          Moteurs 1.2 TCe et DIG-T produits à Valladolid entre 2012 et 2016 (une question
+          parlementaire évoque 2012-2018). Nouvelle calibration à partir de juin 2015 pour limiter la
+          surconsommation. Pas de rappel ; prises en charge au cas par cas selon l'entretien, l'âge et
+          le kilométrage. Casse signalée dès 62 000 km selon une question parlementaire.
+        a_verifier:
+          - "Carnet d'entretien complet et factures (condition des prises en charge)"
+          - "Mise à jour de calibration moteur effectuée (après juin 2015)"
+          - "Niveau d'huile et consommation"
+        questions_vendeur:
+          - "Le moteur a-t-il bénéficié de la mise à jour de calibration ou d'une intervention Renault ?"
+          - "Pouvez-vous fournir l'historique d'entretien complet ?"
+        sources:
+          - {titre: "UFC-Que Choisir — Moteur 1.2 Renault, 400 000 voitures en danger", url: "https://www.quechoisir.org/actualite-moteur-1-2-renault-400-000-voitures-en-danger-n67215/", type: association}
+          - {titre: "UFC-Que Choisir — pas de rappel imposé", url: "https://www.quechoisir.org/actualite-moteur-1-2-renault-pas-de-rappel-impose-aux-constructeurs-n74119/", type: association}
+          - {titre: "Assemblée nationale — question écrite 23164", url: "https://www.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE23164.pdf", type: officiel}
+          - {titre: "Assemblée nationale — question écrite 25683", url: "https://www.assemblee-nationale.fr/dyn/15/questions/QANR5L15QE25683.pdf", type: officiel}
+          - {titre: "L'argus — surconsommation d'huile : les moteurs à risque", url: "https://www.largus.fr/actualite-automobile/enquete-fiabilite-surconsommation-dhuile-les-moteurs-a-risque-7671384.html", type: presse}
+
+  - id: psa_bmw_16_thp_ep6
+    type: moteur
+    nom: "1.6 THP / Prince (famille EP6) — Peugeot, Citroën, DS, MINI"
+    groupe: PSA-BMW
+    marques: [peugeot, citroen, ds, mini]
+    carburant: essence
+    motifs:
+      - '1[.,]6\s*thp'
+      - '\bthp\s*(?:150|155|156|160|165|175|200|208)\b'
+    statut_validation: sources_presse_et_forums_non_valide
+    problemes:
+      - id: chaine_tendeur
+        titre: "Chaîne de distribution et tendeur hydraulique : allongement, décalage de distribution"
+        impact: vigilance_forte
+        gravite: 4
+        production: {de: 2007, a: 2018}
+        description: >
+          Point faible documenté : le tendeur hydraulique perd sa pression, la chaîne prend du jeu,
+          ce qui peut décaler la distribution et, dans les cas graves, endommager les soupapes.
+          Symptôme typique : claquement au démarrage à froid. Les sources (presse anglaise, sites
+          d'expertise, forums) divergent sur les kilométrages ; aucun rappel officiel trouvé.
+        a_verifier:
+          - "Facture de remplacement du kit chaîne complet (chaîne, tendeur, guides) en dernière révision"
+          - "Absence de claquement à froid au démarrage"
+          - "Vidanges rapprochées avec l'huile spécifiée"
+        questions_vendeur:
+          - "Le kit de distribution (chaîne + tendeur) a-t-il été remplacé ? Facture ?"
+          - "Puis-je démarrer le moteur à froid lors de la visite ?"
+        sources:
+          - {titre: "Honest John — Timing chain reliability on a Peugeot 3008", url: "https://www.honestjohn.co.uk/askhj/answer/59423/timing-chain-reliability-on-a-peugeot-3008", type: presse}
+          - {titre: "Carchecker — Peugeot 3008 1.6 THP Mk1", url: "https://www.carchecker.pro/reports/peugeot_3008_mk1_1.6_thp.html", type: guide}
+          - {titre: "Autoscore — 1.6 THP EP6", url: "https://autoscore.pro/engine/1.6-thp-ep6", type: guide}
+
+  - id: vag_dsg7_dq200
+    type: transmission
+    nom: "Boîte DSG 7 à double embrayage sec (DQ200 / 0AM) — Volkswagen, Audi, Skoda, Seat"
+    groupe: Volkswagen
+    marques: [volkswagen, audi, skoda, seat, cupra]
+    motifs:
+      - '\bdsg\s*-?\s*7\b'
+      - '\bdsg7\b'
+      - 's[- ]?tronic\s*7'
+      - '\bdq\s*200\b'
+    # La DQ200 équipe les moteurs de couple modéré. Une DSG7 sur un moteur puissant peut être une
+    # DQ500/DQ381 (embrayage humide) : la détection est donc une probabilité, signalée comme telle.
+    puissance_max_probable_ch: 160
+    statut_validation: sources_constructeur_et_presse_non_valide
+    problemes:
+      - id: mecatronique
+        titre: "Défaillance de la mécatronique (bloc hydraulique) et usure des embrayages"
+        impact: veto
+        gravite: 4
+        production: {de: 2008, a: 2014}
+        description: >
+          Volkswagen Nouvelle-Zélande indique que des véhicules DQ200 produits d'octobre 2008 à
+          novembre 2014 peuvent ne plus respecter les normes de production (mécatronique). Les
+          premiers symptômes sont rapportés vers 60 000 à 80 000 km (sources commerciales). Aucune
+          extension de garantie française officielle n'a été trouvée.
+        a_verifier:
+          - "Remplacement de la mécatronique ou campagne constructeur effectuée (vérifier par VIN en concession)"
+          - "À-coups, patinage ou voyant boîte lors de l'essai"
+        questions_vendeur:
+          - "La mécatronique ou l'embrayage de la boîte DSG ont-ils été remplacés ?"
+          - "Le véhicule a-t-il fait l'objet d'une campagne de rappel boîte ?"
+        sources:
+          - {titre: "Volkswagen NZ — Mechatronics unit campaign", url: "https://volkswagen.co.nz/en/owners-and-servicing/about-my-car/campaigns-and-recalls/mechatronics-unit.html", type: constructeur}
+          - {titre: "L'argus — tous les problèmes de la boîte DSG", url: "https://www.largus.fr/actualite-automobile/fiabilite-volkswagen-tous-les-problemes-de-la-boite-dsg-6348384.html", type: presse}
+      - id: mecatronique_apres_2014
+        titre: "Mécatronique et embrayages : point de vigilance qui subsiste après 2014"
+        impact: vigilance
+        gravite: 3
+        production: {de: 2015, a: 2026}
+        description: >
+          Après la période couverte par la campagne citée, des pannes de mécatronique restent
+          signalées (plaintes publiques Test-Achats, sites spécialisés), sans statistique officielle.
+        a_verifier:
+          - "Comportement de la boîte à froid et en manœuvre lors de l'essai"
+        questions_vendeur:
+          - "Des interventions ont-elles été réalisées sur la boîte de vitesses ?"
+        sources:
+          - {titre: "Test-Achats — plainte publique panne mécatronique T-Roc", url: "https://www.test-achats.be/plainte/plaintes-publiques/panne-mecatronic-t-roc/d73428ac5099fbc17e", type: association}
+          - {titre: "L'argus — tous les problèmes de la boîte DSG", url: "https://www.largus.fr/actualite-automobile/fiabilite-volkswagen-tous-les-problemes-de-la-boite-dsg-6348384.html", type: presse}
+
+  - id: ford_10_ecoboost
+    type: moteur
+    nom: "1.0 EcoBoost 3 cylindres — Ford"
+    groupe: Ford
+    marques: [ford]
+    carburant: essence
+    motifs:
+      - '1[.,]0\s*(?:l\s*)?eco\s*-?boost'
+      - '\beco\s*-?boost\s*(?:100|125|140)\b'
+    statut_validation: sources_presse_non_valide
+    problemes:
+      - id: durite_degazage_surchauffe
+        titre: "Durite de dégazage du circuit de refroidissement : risque de surchauffe (rappel)"
+        impact: vigilance_forte
+        gravite: 4
+        production: {de: 2011, a: 2014}
+        description: >
+          Rappel couvrant des véhicules 1.0 EcoBoost construits entre octobre 2011 et octobre 2013
+          (presse britannique) pour des durites de refroidissement défectueuses pouvant entraîner une
+          surchauffe. Ford s'est engagé à prendre en charge les réparations. Ford indique que les
+          problèmes étaient résolus en 2014. Une rumeur de courroie humide défaillante n'est PAS
+          retenue faute de source fiable.
+        a_verifier:
+          - "Rappel durite effectué (vérification par VIN chez Ford)"
+          - "Absence de perte de liquide de refroidissement"
+        questions_vendeur:
+          - "Le rappel Ford sur la durite de refroidissement a-t-il été effectué ?"
+        sources:
+          - {titre: "Auto Express — Ford pledges to pay for all repairs", url: "https://www.autoexpress.co.uk/ford/104803/ford-10-litre-ecoboost-engine-failures-company-pledges-to-pay-for-all-repairs", type: presse}
+          - {titre: "Parkers — Ford EcoBoost recall", url: "https://www.parkers.co.uk/car-advice/2018/ford-ecoboost-recall-what-you-need-to-know/", type: presse}
+          - {titre: "Honest John — issues with the 1.0 EcoBoost", url: "https://www.honestjohn.co.uk/askhj/answer/180964/are-there-still-issues-with-the-ford-1-0-ecoboost-engine-", type: presse}
+
+  - id: bmw_n47
+    type: moteur
+    nom: "2.0 diesel N47 — BMW (116d, 118d, 120d, 316d, 318d, 320d, 520d…)"
+    groupe: BMW
+    marques: [bmw, mini]
+    carburant: diesel
+    motifs:
+      - '\b(?:116|118|120|123|316|318|320|325|520)\s*d\b'
+      - '\bn47\b'
+    annees_vehicule: {de: 2007, a: 2015}
+    statut_validation: sources_presse_non_valide
+    problemes:
+      - id: chaine_distribution
+        titre: "Rupture de chaîne de distribution (pignon de vilebrequin) — chaîne côté boîte, réparation coûteuse"
+        impact: veto
+        gravite: 5
+        production: {de: 2007, a: 2011}
+        description: >
+          Moteurs construits entre mars 2007 et mars 2011 : les dents trop vives du pignon de
+          vilebrequin pouvaient endommager ou rompre la chaîne. Pic d'incidents sur la production
+          mars 2007 – janvier 2009 (Wikipédia). Révisions en 2011 puis 2013-2015.
+        a_verifier:
+          - "Facture de remplacement de la distribution"
+          - "Absence de bruit de chaîne (sifflement/claquement à l'arrière du moteur)"
+        questions_vendeur:
+          - "La chaîne de distribution a-t-elle été remplacée ? Facture ?"
+        sources:
+          - {titre: "L'argus — chaîne de distribution 2.0 diesel BMW", url: "https://www.largus.fr/actualite-automobile/fiabilite-bmw-problemes-de-chaine-de-distribution-sur-le-20-diesel-6313385.html", type: presse}
+          - {titre: "Wikipédia — BMW N47", url: "https://en.wikipedia.org/wiki/BMW_N47", type: encyclopedie}
+          - {titre: "Université de Miskolc — étude N47", url: "https://web.uni-miskolc.hu/dms/docs/DMS_vol12_nr2_2022/Fekete_02.pdf", type: academique}
+      - id: chaine_distribution_apres_2011
+        titre: "Chaîne de distribution : risque réduit mais non nul après la révision de 2011"
+        impact: vigilance
+        gravite: 4
+        production: {de: 2012, a: 2015}
+        description: >
+          Les sources indiquent une nette amélioration après les révisions de 2011 et 2013-2015, sans
+          garantir l'absence de problème.
+        a_verifier:
+          - "Bruit de chaîne à l'écoute moteur tournant"
+        questions_vendeur:
+          - "Le véhicule a-t-il eu des interventions sur la distribution ?"
+        sources:
+          - {titre: "Wikipédia — BMW N47", url: "https://en.wikipedia.org/wiki/BMW_N47", type: encyclopedie}
+          - {titre: "Honest John — N47 timing chain", url: "https://vans.honestjohn.co.uk/askhj/answer/54661/are-bmw-n47-engines-still-susceptible-to-timing-chain-failure-", type: presse}
+
+  - id: vag_tsi_ea111
+    type: moteur
+    nom: "1.2 TSI et 1.4 TSI à chaîne (famille EA111) — Volkswagen, Audi, Skoda, Seat"
+    groupe: Volkswagen
+    marques: [volkswagen, audi, skoda, seat]
+    carburant: essence
+    motifs:
+      - '1[.,]2\s*tsi\s*(?:86|105)'
+      - '1[.,]4\s*tsi\s*(?:122|140|160|180|185)'
+    annees_vehicule: {de: 2006, a: 2014}
+    statut_validation: sources_presse_non_valide
+    problemes:
+      - id: chaine_allongement
+        titre: "Allongement de la chaîne de distribution et défaillance du tendeur"
+        impact: vigilance_forte
+        gravite: 4
+        production: {de: 2006, a: 2012}
+        description: >
+          Problème documenté sur les premiers EA111 ; pièce révisée pour les 1.4 TSI construits à
+          partir du 1er mai 2012 et chaîne sujette à l'allongement sur les 1.2 TSI (CBZ) construits
+          avant le 18 juin 2011 (sources australiennes). La famille EA211 (à courroie), apparue vers
+          2012, n'est pas concernée. Volkswagen n'a pas publié la liste des moteurs concernés.
+        a_verifier:
+          - "Code moteur (EA111 à chaîne ou EA211 à courroie)"
+          - "Facture de remplacement chaîne/tendeur"
+        questions_vendeur:
+          - "Quel est le code moteur ? La chaîne a-t-elle été remplacée ?"
+        sources:
+          - {titre: "Australian Car Reviews — 1.4 TSI", url: "https://www.australiancar.reviews/?p=47750", type: guide}
+          - {titre: "Honest John — Has VW admitted a fault with the 1.4 TSI?", url: "https://www.honestjohn.co.uk/askhj/answer/42945/has-volkswagen-admitted-that-there-is-a-fault-with-the-1-4-tsi-engine-", type: presse}
+          - {titre: "Auto Bild — VW TSI Steuerkette Kulanz", url: "https://www.autobild.de/artikel/vw-steuerketten-kulanz-2892135.html", type: presse}
+
+  - id: renault_15_dci_k9k
+    type: moteur
+    nom: "1.5 dCi (K9K) — Renault, Dacia, Nissan"
+    groupe: Renault-Nissan
+    marques: [renault, dacia, nissan]
+    carburant: diesel
+    motifs:
+      - '1[.,]5\s*dci'
+      - '\bdci\s*(?:75|85|90|95|105|106|110|115)\b'
+      - '\bblue\s*dci\s*(?:95|115)\b'
+    statut_validation: sources_presse_non_valide
+    problemes:
+      - id: coussinets_bielle
+        titre: "Usure anormale des coussinets de bielle pouvant détruire le moteur"
+        impact: veto
+        gravite: 5
+        production: {de: 2001, a: 2007}
+        description: >
+          L'argus cite un risque de casse moteur par les coussinets jusqu'en 2007 ; prise en charge
+          commerciale Renault jusqu'en 2009 en France. Fiabilité décrite comme plus homogène ensuite
+          (sources secondaires).
+        a_verifier:
+          - "Preuve de remplacement des coussinets"
+        questions_vendeur:
+          - "Les coussinets de bielle ont-ils été remplacés ?"
+        sources:
+          - {titre: "L'argus — pannes récurrentes des diesels", url: "https://www.largus.fr/actualite-automobile/diesel-la-liste-des-pannes-recurrentes-5287380_p_3.html", type: presse}
+      - id: coussinets_apres_2007
+        titre: "Coussinets : vigilance résiduelle (témoignages vers 100 000 – 150 000 km)"
+        impact: info
+        gravite: 3
+        production: {de: 2008, a: 2026}
+        description: >
+          Témoignages de forums sur des coussinets usés entre 100 000 et 150 000 km ; aucune
+          statistique officielle. Une vidange régulière est le principal facteur cité.
+        a_verifier:
+          - "Historique de vidanges régulier"
+        questions_vendeur:
+          - "Les vidanges ont-elles été faites aux intervalles prévus ? Factures ?"
+        sources:
+          - {titre: "Planète Renault — forum coussinets", url: "https://www.planeterenault.com/forum/post930105.html", type: forum}
+          - {titre: "Planète Renault — 1.5 dCi, longévité", url: "https://www.planeterenault.com/1-gamme/45-moteurs/1597-actualite-automobile/11784--moteur-1-5-dci-bloc-diesel-fiable-a-longevite-record/", type: presse}
+
+  - id: renault_edc_dc4
+    type: transmission
+    nom: "Boîte EDC 6 à double embrayage sec (DC4) — Renault, Dacia"
+    groupe: Renault (Getrag 6DCT250)
+    marques: [renault, dacia]
+    motifs:
+      - '\bedc\b'
+      - '\bedc\s*6\b'
+    statut_validation: sources_presse_non_valide
+    problemes:
+      - id: embrayages_calibrage
+        titre: "À-coups, usure accélérée des embrayages et défauts électroniques"
+        impact: vigilance
+        gravite: 3
+        production: {de: 2011, a: 2016}
+        description: >
+          Selon Fiches-Auto, les problèmes sont assez courants avant 2017 (à-coups, usure, défauts
+          électroniques), certains corrigés par reprogrammation. Sur 594 témoignages EDC, 97 (16,3 %)
+          citent la transmission. Données issues de témoignages, pas de statistiques officielles.
+        a_verifier:
+          - "Mises à jour logicielles de la boîte effectuées"
+          - "Comportement en manœuvre et au démarrage en côte lors de l'essai"
+        questions_vendeur:
+          - "La boîte EDC a-t-elle eu des mises à jour ou un remplacement d'embrayage ?"
+        sources:
+          - {titre: "Fiches-Auto — fiabilité de la boîte EDC", url: "https://www.fiches-auto.fr/articles-auto/fiabilite/s-2277-fiabilite-de-la-boite-edc-renault.php", type: guide}
+          - {titre: "Fiches-Auto — faiblesses EDC et PowerShift", url: "https://www.fiches-auto.fr/articles-auto/fiabilite/s-4053-les-faiblesses-des-boites-edc-et-powershift.php", type: guide}

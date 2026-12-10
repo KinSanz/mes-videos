@@ -1,0 +1,86 @@
+# Critères par défaut d'AutoHunter.
+# Ne modifiez pas ce fichier pour vos réglages : utilisez /set depuis Telegram.
+# Les valeurs modifiées depuis Telegram sont enregistrées en base et prennent le dessus.
+
+budget:
+  ideal_min: 6000
+  ideal_max: 9000
+  max: 10000
+
+puissance:
+  min: 110
+  max: 170
+
+kilometrage:
+  ideal_max: 150000
+  max: 180000
+
+annee:
+  ideal_min: 2014
+  min: 2012
+
+carburants:
+  preferes: [essence]
+  acceptes: [essence, diesel, hybride]
+
+boite:
+  preferee: manuelle
+  automatique_acceptee: true
+
+vendeur:
+  pro_obligatoire: true
+
+zone:
+  # Départements prioritaires (Normandie). Les annonces nationales restent acceptées
+  # si zone.nationale est vrai, avec une priorité moindre.
+  departements_prioritaires: ["14", "27", "50", "61", "76"]
+  nationale: true
+
+marques:
+  exclues: []
+  preferees: []
+
+notifications:
+  # Note minimale (sur 100) pour une notification immédiate.
+  seuil_immediat: 70
+  # Les annonces dont la note est inférieure ne sont jamais notifiées.
+  seuil_minimum: 55
+  # Prévenir aussi pour les annonces aux données partielles mais prometteuses.
+  partielles: true
+
+ponderations:
+  fiabilite: 35
+  prix: 20
+  km_age: 15
+  profil: 15
+  visuel: 10
+  annonce: 5
+
+veto:
+  # Identifiants de fiches de la base de connaissances dont le veto est désactivé.
+  desactives: []
+  # Fiches dont le verdict "vigilance forte" doit devenir un veto.
+  ajoutes: []
+  # Utiliser les fiches sourcées mais non encore validées par vous.
+  utiliser_non_valides: true
+
+ia:
+  # Budget mensuel maximal pour les API IA, en euros.
+  budget_mensuel_eur: 10
+  # Conversion prudente : 1 € est compté comme 1 $ (le dollar valant moins que l'euro,
+  # le budget réel dépensé reste inférieur au plafond).
+  usd_par_eur: 1.0
+  modele_analyse: claude-opus-5-5
+  effort: medium
+  max_photos: 6
+  # Analyses IA automatiques maximum par jour (en plus de celles que vous demandez).
+  analyses_auto_par_jour: 2
+  # Note minimale pour déclencher une analyse IA automatique.
+  seuil_analyse_auto: 80
+
+collecte:
+  intervalle_minutes: 3
+  # Lecture de la page d'une annonce : uniquement si le robots.txt du site l'autorise.
+  lecture_pages_si_autorisee: true
+  # Plateformes pour lesquelles la lecture de page est désactivée, même si autorisée.
+  plateformes_sans_lecture: []

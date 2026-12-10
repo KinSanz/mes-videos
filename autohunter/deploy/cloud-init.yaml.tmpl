@@ -1,0 +1,68 @@
+#cloud-config
+# Initialisation du VPS AutoHunter (Ubuntu 24.04). Généré par deploy/hetzner.py.
+# Aucun port entrant n'est ouvert : le pare-feu Hetzner bloque tout le trafic entrant.
+package_update: true
+package_upgrade: true
+packages:
+  - docker.io
+  - docker-compose-v2
+  - git
+  - unattended-upgrades
+  - sqlite3
+
+write_files:
+  - path: /etc/autohunter/env
+    permissions: "0600"
+    owner: root:root
+    content: |
+      __ENV_FILE__
+
+  - path: /usr/local/bin/autohunter-update
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      # Met à jour AutoHunter si de nouveaux commits sont publiés sur la branche suivie.
+      set -euo pipefail
+      cd /opt/autohunter
+      git fetch --quiet origin "__BRANCH__"
+      if [ "$(git rev-parse HEAD)" != "$(git rev-parse FETCH_HEAD)" ] || [ "${1:-}" = "--force" ]; then
+        git reset --quiet --hard FETCH_HEAD
+        cd autohunter
+        cp /etc/autohunter/env .env
+        AUTOHUNTER_DATA="$(cat /etc/autohunter/data_dir)" docker compose up -d --build --remove-orphans
+        docker image prune -f >/dev/null
+        logger -t autohunter "mise à jour vers $(git rev-parse --short HEAD)"
+      fi
+
+  - path: /etc/systemd/system/autohunter-update.service
+    content: |
+      [Unit]
+      Description=Mise à jour d'AutoHunter
+      After=docker.service network-online.target
+      Wants=network-online.target
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/local/bin/autohunter-update
+
+  - path: /etc/systemd/system/autohunter-update.timer
+    content: |
+      [Unit]
+      Description=Vérifie toutes les 15 minutes la présence d'une nouvelle version d'AutoHunter
+      [Timer]
+      OnBootSec=3min
+      OnUnitActiveSec=15min
+      [Install]
+      WantedBy=timers.target
+
+runcmd:
+  - systemctl enable --now docker
+  - |
+    DATA=$(ls -d /mnt/HC_Volume_* 2>/dev/null | head -n1)
+    if [ -z "$DATA" ]; then DATA=/var/lib/autohunter; fi
+    mkdir -p "$DATA/autohunter" && chown -R 10001:10001 "$DATA/autohunter"
+    echo "$DATA/autohunter" > /etc/autohunter/data_dir
+  - git clone --branch "__BRANCH__" "__REPO__" /opt/autohunter
+  - /usr/local/bin/autohunter-update --force
+  - systemctl daemon-reload
+  - systemctl enable --now autohunter-update.timer
+  - dpkg-reconfigure -f noninteractive unattended-upgrades

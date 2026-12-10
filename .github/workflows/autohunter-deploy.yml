@@ -1,0 +1,52 @@
+name: AutoHunter — déployer sur le VPS
+
+# Lancement manuel depuis l'onglet Actions. Les secrets sont lus depuis
+# Settings > Secrets and variables > Actions ; ils ne sont jamais affichés.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "plan (coût, sans rien créer) · deployer · recreer (nouveaux secrets, données conservées) · statut"
+        required: true
+        default: plan
+        type: choice
+        options: [plan, deployer, recreer, statut]
+      branche:
+        description: "Branche du code à exécuter sur le serveur"
+        required: true
+        default: main
+      localisation:
+        description: "Centre de données Hetzner (nbg1, fsn1, hel1)"
+        required: true
+        default: nbg1
+
+permissions:
+  contents: read
+
+concurrency:
+  group: autohunter-deploy
+  cancel-in-progress: false
+
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Hetzner
+        working-directory: autohunter/deploy
+        env:
+          HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
+          HCLOUD_LOCATION: ${{ inputs.localisation }}
+          BRANCHE_DEPLOIEMENT: ${{ inputs.branche }}
+          DEPOT_GIT: ${{ github.server_url }}/${{ github.repository }}.git
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_PAIRING_CODE: ${{ secrets.TELEGRAM_PAIRING_CODE }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          IMAP_HOST: ${{ secrets.IMAP_HOST }}
+          IMAP_USER: ${{ secrets.IMAP_USER }}
+          IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
+        run: python hetzner.py "${{ inputs.action }}"

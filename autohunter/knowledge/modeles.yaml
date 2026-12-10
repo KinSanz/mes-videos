@@ -1,0 +1,81 @@
+# Référentiel des marques, modèles et générations.
+# Années = années commerciales approximatives (les transitions de génération se chevauchent).
+# Niveau de preuve : connaissance générale, à confirmer. Utilisé uniquement pour proposer une
+# génération probable ; AutoHunter affiche toujours cette identification comme une estimation.
+version: 1
+niveau_preuve: connaissance_generale_a_confirmer
+
+marques:
+  peugeot: {alias: [peugeot]}
+  citroen: {alias: [citroen, citroën]}
+  ds: {alias: ["ds automobiles", "ds3", "ds4", "ds 3", "ds 4"]}
+  renault: {alias: [renault]}
+  dacia: {alias: [dacia]}
+  volkswagen: {alias: [volkswagen, "vw"]}
+  audi: {alias: [audi]}
+  skoda: {alias: [skoda, škoda]}
+  seat: {alias: [seat]}
+  cupra: {alias: [cupra]}
+  ford: {alias: [ford]}
+  opel: {alias: [opel]}
+  toyota: {alias: [toyota]}
+  mazda: {alias: [mazda]}
+  honda: {alias: [honda]}
+  hyundai: {alias: [hyundai]}
+  kia: {alias: [kia]}
+  nissan: {alias: [nissan]}
+  bmw: {alias: [bmw]}
+  mini: {alias: [mini]}
+  mercedes: {alias: [mercedes, "mercedes-benz"]}
+  fiat: {alias: [fiat]}
+  suzuki: {alias: [suzuki]}
+
+modeles:
+  peugeot:
+    "208": [{nom: "208 I", de: 2012, a: 2019}, {nom: "208 II", de: 2019, a: 2026}]
+    "308": [{nom: "308 I (T7)", de: 2007, a: 2013}, {nom: "308 II (T9)", de: 2013, a: 2021}, {nom: "308 III", de: 2021, a: 2026}]
+    "2008": [{nom: "2008 I", de: 2013, a: 2019}, {nom: "2008 II", de: 2019, a: 2026}]
+    "3008": [{nom: "3008 I", de: 2009, a: 2016}, {nom: "3008 II", de: 2016, a: 2023}]
+  citroen:
+    "c3": [{nom: "C3 II", de: 2009, a: 2016}, {nom: "C3 III", de: 2016, a: 2024}]
+    "c4 cactus": [{nom: "C4 Cactus", de: 2014, a: 2020}]
+    "c4": [{nom: "C4 II", de: 2010, a: 2018}, {nom: "C4 III", de: 2020, a: 2026}]
+  renault:
+    "clio": [{nom: "Clio IV", de: 2012, a: 2019}, {nom: "Clio V", de: 2019, a: 2026}]
+    "captur": [{nom: "Captur I", de: 2013, a: 2019}, {nom: "Captur II", de: 2019, a: 2026}]
+    "megane": [{nom: "Mégane III", de: 2008, a: 2016}, {nom: "Mégane IV", de: 2016, a: 2023}]
+  dacia:
+    "sandero": [{nom: "Sandero II", de: 2012, a: 2020}, {nom: "Sandero III", de: 2020, a: 2026}]
+    "duster": [{nom: "Duster I", de: 2010, a: 2017}, {nom: "Duster II", de: 2017, a: 2024}]
+  volkswagen:
+    "golf": [{nom: "Golf VI", de: 2008, a: 2012}, {nom: "Golf VII", de: 2012, a: 2020}, {nom: "Golf VIII", de: 2019, a: 2026}]
+    "polo": [{nom: "Polo V", de: 2009, a: 2017}, {nom: "Polo VI", de: 2017, a: 2026}]
+  skoda:
+    "octavia": [{nom: "Octavia III", de: 2013, a: 2020}, {nom: "Octavia IV", de: 2020, a: 2026}]
+    "fabia": [{nom: "Fabia III", de: 2014, a: 2021}]
+  seat:
+    "ibiza": [{nom: "Ibiza IV (6J)", de: 2008, a: 2017}, {nom: "Ibiza V", de: 2017, a: 2026}]
+    "leon": [{nom: "Leon III", de: 2012, a: 2020}]
+  ford:
+    "fiesta": [{nom: "Fiesta VII", de: 2008, a: 2017}, {nom: "Fiesta VIII", de: 2017, a: 2023}]
+    "focus": [{nom: "Focus III", de: 2011, a: 2018}, {nom: "Focus IV", de: 2018, a: 2025}]
+  opel:
+    "corsa": [{nom: "Corsa E", de: 2014, a: 2019}, {nom: "Corsa F", de: 2019, a: 2026}]
+    "astra": [{nom: "Astra J", de: 2009, a: 2015}, {nom: "Astra K", de: 2015, a: 2021}]
+  toyota:
+    "yaris": [{nom: "Yaris III", de: 2011, a: 2020}]
+    "auris": [{nom: "Auris II", de: 2012, a: 2018}]
+  mazda:
+    "mazda3": [{nom: "Mazda3 III (BM/BN)", de: 2013, a: 2019}]
+    "mazda2": [{nom: "Mazda2 III (DJ)", de: 2014, a: 2026}]
+  honda:
+    "civic": [{nom: "Civic IX", de: 2012, a: 2017}, {nom: "Civic X", de: 2017, a: 2021}]
+  hyundai:
+    "i30": [{nom: "i30 II (GD)", de: 2011, a: 2017}, {nom: "i30 III (PD)", de: 2017, a: 2026}]
+  kia:
+    "ceed": [{nom: "Ceed II (JD)", de: 2012, a: 2018}]
+  bmw:
+    "serie 1": [{nom: "Série 1 F20/F21", de: 2011, a: 2019}]
+    "serie 3": [{nom: "Série 3 F30/F31", de: 2012, a: 2019}]
+  mini:
+    "cooper": [{nom: "MINI R56", de: 2006, a: 2013}, {nom: "MINI F56", de: 2014, a: 2026}]

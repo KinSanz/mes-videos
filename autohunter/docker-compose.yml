@@ -1,0 +1,20 @@
+services:
+  autohunter:
+    build: .
+    image: autohunter:latest
+    container_name: autohunter
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ${AUTOHUNTER_DATA:-./data}:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    # Aucun port exposé : le bot contacte Telegram (long polling), rien n'entre.
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
